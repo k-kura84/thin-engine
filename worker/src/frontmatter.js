@@ -1,5 +1,5 @@
 // frontmatter.js — capture md の frontmatter を読み書きする。
-// app/js/capturemd.js と同じ固定フォーマット専用の素朴パーサ（フル YAML ライブラリは入れない＝差し引きの原則）。
+// docs/js/capturemd.js と同じ固定フォーマット専用の素朴パーサ（フル YAML ライブラリは入れない＝差し引きの原則）。
 
 export function parseFrontmatter(md) {
   const match = md.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);

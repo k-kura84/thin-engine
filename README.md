@@ -11,16 +11,16 @@
 ## 構成
 
 ```
-app/      PWA（GitHub Pages 配信・ビルドステップなし・vanilla JS）
+docs/     PWA（GitHub Pages 配信・ビルドステップなし・vanilla JS。フォルダ名は GitHub Pages の制約で docs 固定）
 worker/   Node.js 常駐でなく夜間スケジュール起動。vault リポの唯一の自動書込者
 runbook/  人間の手作業手順（PAT・iOS・Task Scheduler・Pages・スリープ設定）
 ```
 
 ## 全体の流れ
 
-1. **投入**（`app/`）: PWA で text/URL を fire 投入 → vault リポ `flow/inbox/` に `status: raw` の md が着地（圏外時は IndexedDB キューに積み、オンライン復帰で自動同期）
+1. **投入**（`docs/`）: PWA で text/URL を fire 投入 → vault リポ `flow/inbox/` に `status: raw` の md が着地（圏外時は IndexedDB キューに積み、オンライン復帰で自動同期）
 2. **醸成バッチ**（`worker/`）: 毎晩 03:00（Task Scheduler）に raw を拾い、取得→咀嚼（`claude -p`）→行き先一次判定→`status: staged` 書き戻し→git push
-3. **処理**（`app/` 第2ビュー）: staged カードをリスト⇔詳細で read
+3. **処理**（`docs/` 第2ビュー）: staged カードをリスト⇔詳細で read
 
 ## セットアップ順序
 
