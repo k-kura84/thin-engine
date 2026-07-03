@@ -1,0 +1,16 @@
+{
+  "vaultPath": "C:/Users/kurak/Documents/vault",
+  "inboxDir": "flow/inbox",
+  "gitRemote": "origin",
+  "gitBranch": "main",
+  "claudeCommand": "claude",
+  "claudeModel": "claude-sonnet-4-5",
+  "guardrails": {
+    "fetchRetryMax": 2,
+    "chewVerifyRoundsMax": 2,
+    "nightlyItemLimit": 10,
+    "batchTimeLimitMinutes": 30,
+    "claudeMaxTurns": 6
+  },
+  "logDir": "./logs"
+}
