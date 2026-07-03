@@ -1,0 +1,5 @@
+node_modules/
+worker/config.json
+worker/logs/
+*.log
+.DS_Store
