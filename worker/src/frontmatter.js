@@ -2,8 +2,9 @@
 // docs/js/capturemd.js と同じ固定フォーマット専用の素朴パーサ（フル YAML ライブラリは入れない＝差し引きの原則）。
 
 export function parseFrontmatter(md) {
-  const match = md.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
-  if (!match) return { frontmatter: {}, body: md };
+  const normalized = md.replace(/\r\n/g, '\n');
+  const match = normalized.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+  if (!match) return { frontmatter: {}, body: normalized };
   const [, fmText, body] = match;
   const frontmatter = {};
   fmText.split('\n').forEach((line) => {
